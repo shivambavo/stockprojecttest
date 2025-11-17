@@ -33,8 +33,8 @@ public class LoginPresenter implements LoginOutputBoundary {
         // and clear everything from the LoginViewModel's state
         loginViewModel.setState(new LoginState());
 
-        // switch to the logged in view
-        this.viewManagerModel.setState(loggedInViewModel.getViewName());
+        // switch to the dashboard view
+        this.viewManagerModel.setState("dashboard");
         this.viewManagerModel.firePropertyChange();
     }
 

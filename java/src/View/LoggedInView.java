@@ -1,9 +1,9 @@
 package View;
 
-import InterfaceAdapter.logged_in.ChangePasswordController;
-import InterfaceAdapter.logged_in.LoggedInState;
-import InterfaceAdapter.logged_in.LoggedInViewModel;
-import InterfaceAdapter.logout.LogoutController;
+import InterfaceAdaptor.logged_in.ChangePasswordController;
+import InterfaceAdaptor.logged_in.LoggedInState;
+import InterfaceAdaptor.logged_in.LoggedInViewModel;
+import InterfaceAdaptor.logout.LogoutController;
 
 import javax.swing.*;
 import javax.swing.event.DocumentEvent;
@@ -36,14 +36,18 @@ public class LoggedInView extends JPanel implements ActionListener, PropertyChan
         this.loggedInViewModel = loggedInViewModel;
         this.loggedInViewModel.addPropertyChangeListener(this);
 
-        final JLabel title = new JLabel("Logged In Screen");
+        final JLabel title = new JLabel("Login Screen");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        title.setFont(new Font("Arial", Font.BOLD, 16));
 
         final LabelTextPanel passwordInfo = new LabelTextPanel(
                 new JLabel("Password"), passwordInputField);
 
-        final JLabel usernameInfo = new JLabel("Currently logged in: ");
+        final JLabel usernameInfo = new JLabel("Currently logged in:");
         username = new JLabel();
+        username.setFont(new Font("Arial", Font.BOLD, 12));
+
+        passwordErrorField.setForeground(Color.RED);
 
         final JPanel buttons = new JPanel();
         logOut = new JButton("Log Out");
@@ -55,6 +59,7 @@ public class LoggedInView extends JPanel implements ActionListener, PropertyChan
         logOut.addActionListener(this);
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -95,12 +100,16 @@ public class LoggedInView extends JPanel implements ActionListener, PropertyChan
         );
 
         this.add(title);
+        this.add(Box.createVerticalStrut(10));
         this.add(usernameInfo);
         this.add(username);
 
+        this.add(Box.createVerticalStrut(10));
         this.add(passwordInfo);
         this.add(passwordErrorField);
+        this.add(Box.createVerticalStrut(10));
         this.add(buttons);
+        this.add(Box.createVerticalGlue());
     }
 
     /**

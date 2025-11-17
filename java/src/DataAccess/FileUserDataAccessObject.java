@@ -14,7 +14,8 @@ import java.util.Map;
 
 public class FileUserDataAccessObject implements LoginUserDataAccessInterface,
         ChangePasswordUserDataAccessInterface,
-        LogoutUserDataAccessInterface { //add other interfaces
+        LogoutUserDataAccessInterface,
+        SignupUserDataAccessInterface {
     private static final String HEADER = "username,password";
 
     private final File csvFile;
@@ -35,7 +36,10 @@ public class FileUserDataAccessObject implements LoginUserDataAccessInterface,
         headers.put("username", 0);
         headers.put("password", 1);
 
-        if (csvFile.length() == 0) {
+        if (!csvFile.exists() || csvFile.length() == 0) {
+            // Create default test user
+            final User testUser = userFactory.create("jon", "password");
+            accounts.put("jon", testUser);
             save();
         }
         else {

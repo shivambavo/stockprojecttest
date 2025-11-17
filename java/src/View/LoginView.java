@@ -29,7 +29,9 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
 
     private final JButton logIn;
     private final JButton cancel;
+    private final JButton signUp;
     private LoginController loginController = null;
+    private InterfaceAdaptor.signup.SignupController signupController = null;
 
     public LoginView(LoginViewModel loginViewModel) {
 
@@ -38,15 +40,21 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
 
         final JLabel title = new JLabel("Login Screen");
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
+        title.setFont(new Font("Arial", Font.BOLD, 16));
 
         final LabelTextPanel usernameInfo = new LabelTextPanel(
                 new JLabel("Username"), usernameInputField);
         final LabelTextPanel passwordInfo = new LabelTextPanel(
                 new JLabel("Password"), passwordInputField);
 
+        usernameErrorField.setForeground(Color.RED);
+        passwordErrorField.setForeground(Color.RED);
+
         final JPanel buttons = new JPanel();
         logIn = new JButton("log in");
         buttons.add(logIn);
+        signUp = new JButton("sign up");
+        buttons.add(signUp);
         cancel = new JButton("cancel");
         buttons.add(cancel);
 
@@ -60,6 +68,16 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
                                     currentState.getUsername(),
                                     currentState.getPassword()
                             );
+                        }
+                    }
+                }
+        );
+
+        signUp.addActionListener(
+                new ActionListener() {
+                    public void actionPerformed(ActionEvent evt) {
+                        if (evt.getSource().equals(signUp)) {
+                            signupController.switchToSignupView();
                         }
                     }
                 }
@@ -92,6 +110,7 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
         });
 
         this.setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
+        this.setBorder(BorderFactory.createEmptyBorder(20, 20, 20, 20));
 
         passwordInputField.getDocument().addDocumentListener(new DocumentListener() {
 
@@ -118,10 +137,15 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
         });
 
         this.add(title);
+        this.add(Box.createVerticalStrut(10));
         this.add(usernameInfo);
         this.add(usernameErrorField);
+        this.add(Box.createVerticalStrut(10));
         this.add(passwordInfo);
+        this.add(passwordErrorField);
+        this.add(Box.createVerticalStrut(10));
         this.add(buttons);
+        this.add(Box.createVerticalGlue());
     }
 
     /**
@@ -149,5 +173,9 @@ public class LoginView extends JPanel implements ActionListener, PropertyChangeL
 
     public void setLoginController(LoginController loginController) {
         this.loginController = loginController;
+    }
+
+    public void setSignupController(InterfaceAdaptor.signup.SignupController signupController) {
+        this.signupController = signupController;
     }
 }
